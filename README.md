@@ -3,7 +3,8 @@
 A hands-on lab for experimenting with [Claude Code hooks](https://docs.anthropic.com/en/docs/claude-code/hooks).
 
 Hooks run shell commands at specific lifecycle events. This project ships three
-project-scoped hooks wired up in `.claude/settings.json`.
+hooks wired up in `.claude/settings.local.json` — project-scoped and git-ignored
+so they stay local to your machine and are never pushed.
 
 ---
 
@@ -14,7 +15,7 @@ project-scoped hooks wired up in `.claude/settings.json`.
 | Field  | Value |
 |--------|-------|
 | Event  | `SessionStart` |
-| Scope  | project (`.claude/settings.json`) |
+| Scope  | project (`.claude/settings.local.json`, git-ignored) |
 | Script | `.claude/hooks/mission-briefing.sh` |
 
 Prints a "Mission Control Briefing" every time a Claude Code session opens in
@@ -31,7 +32,7 @@ status line. Reads only local deterministic state — no network calls.
 |---------|-------|
 | Event   | `PreToolUse` |
 | Matcher | `Bash` |
-| Scope   | project (`.claude/settings.json`) |
+| Scope   | project (`.claude/settings.local.json`, git-ignored) |
 | Script  | `.claude/hooks/guard-dog.sh` |
 
 Inspects every Bash command before it runs. Exits with code 2 (blocking) if the
@@ -54,7 +55,7 @@ commands during an interactive session.
 | Field  | Value |
 |--------|-------|
 | Event  | `Stop` |
-| Scope  | project (`.claude/settings.json`) |
+| Scope  | project (`.claude/settings.local.json`, git-ignored) |
 | Script | `.claude/hooks/task-complete.sh` |
 
 Fires (asynchronously) every time Claude finishes responding. Prints a short

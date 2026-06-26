@@ -2,6 +2,9 @@
 
 ## The three hooks
 
+Hooks are registered in `.claude/settings.local.json` (git-ignored, local only).
+The shell scripts themselves live in `.claude/hooks/` and are committed.
+
 | Hook | Event | Script |
 |------|-------|--------|
 | mission-briefing | `SessionStart` | `.claude/hooks/mission-briefing.sh` |
